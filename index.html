@@ -727,9 +727,8 @@ const count = n => `${n} stamp${n === 1 ? "" : "s"}`;
 // Images added after the album hit the 511-file cap live in the artifact's asset store (album/assets.json).
 const ASSETS = {};
 // Stamp type, from each note's stamp-type property. "Regular issue" is Scott's term; most collectors say definitive.
-const TYPE_LABEL = {"Regular issue": "Definitive", "Coil issue": "Definitive coil"};
-const typeOf = s => TYPE_LABEL[s.type] || s.type || "";
-const issueType = stamps => [...new Set(stamps.map(typeOf).filter(Boolean))].join(" and ");
+function typeOf(s) { return ({"Regular issue": "Definitive", "Coil issue": "Definitive coil"})[s.type] || s.type || ""; }
+function issueType(stamps) { return [...new Set(stamps.map(typeOf).filter(Boolean))].join(" and "); }
 const src = (c, s, side) => ASSETS[`${c.img}${s.n}${side}`] || `${c.img}${s.n}${side}.jpg`;
 const view = document.getElementById("view");
 const foot = document.getElementById("foot");
