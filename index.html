@@ -934,6 +934,10 @@ const ASSETS = {};
 function typeOf(s) { return ({"Regular issue": "Definitive", "Coil issue": "Definitive coil"})[s.type] || s.type || ""; }
 function issueType(stamps) { return [...new Set(stamps.map(typeOf).filter(Boolean))].join(" and "); }
 const src = (c, s, side) => ASSETS[`${c.img}${s.n}${side}`] || `${c.img}${s.n}${side}.jpg`;
+// Small thumbnails (img/t/<n>f.jpg, 200 px) for the long thumbnail rows, so the contents pages don't pull 547 full images.
+// The website always has them; the artifact uses them once they are in its asset store, else the full image.
+const THUMBS = true;
+const thumb = (c, s) => ASSETS[`${c.img}t/${s.n}f`] || (THUMBS ? `${c.img}t/${s.n}f.jpg` : src(c, s, "f"));
 const view = document.getElementById("view");
 const foot = document.getElementById("foot");
 
@@ -968,7 +972,7 @@ function world() {
               <h2><a href="#${c.code}">${esc(c.name)}</a></h2>
               <span class="sub">${count(c.stamps.length)} · ${c.issues.length} issues · ${esc(c.catalog)}</span>
             </div>
-            <div class="thumbs">${c.issues.map(i => i.stamps[0]).map(s => `<a href="#${c.code}/sc-${s.n}" title="Sc. ${s.n} · ${esc(label(s))}"><img src="${src(c, s, "f")}" alt="Scott ${s.n}, ${esc(label(s))}" loading="lazy"></a>`).join("")}</div>
+            <div class="thumbs">${c.issues.map(i => i.stamps[0]).map(s => `<a href="#${c.code}/sc-${s.n}" title="Sc. ${s.n} · ${esc(label(s))}"><img src="${thumb(c, s)}" alt="Scott ${s.n}, ${esc(label(s))}" loading="lazy"></a>`).join("")}</div>
           </div>`).join("")}
       </div>
     </div>
@@ -1056,7 +1060,7 @@ function contents(c) {
               <h2><a href="#${c.code}/issue-${i.key}">${esc(i.name)}</a></h2>
               <span class="sub">${i.type ? `${esc(i.type)} · ` : ""}${esc(i.printer)} · ${count(i.stamps.length)}${i.missing.length ? ` · ${i.missing.length} wanting` : ""}</span>
             </div>
-            <div class="thumbs">${i.stamps.map(s => `<a href="#${c.code}/sc-${s.n}" title="Sc. ${s.n} · ${esc(label(s))}"><img src="${src(c, s, "f")}" alt="Scott ${s.n}, ${esc(label(s))}" loading="lazy"></a>`).join("")}</div>
+            <div class="thumbs">${i.stamps.map(s => `<a href="#${c.code}/sc-${s.n}" title="Sc. ${s.n} · ${esc(label(s))}"><img src="${thumb(c, s)}" alt="Scott ${s.n}, ${esc(label(s))}" loading="lazy"></a>`).join("")}</div>
           </div>`).join("")}
       </div>
     </div>
