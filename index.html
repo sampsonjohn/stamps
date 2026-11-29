@@ -120,6 +120,7 @@ footer { line-height: 1.9; }
 .pager .next { text-align: right; }
 .pager a:hover b { text-decoration: underline; }
 .pager b { font-weight: 500; }
+.sn { text-transform: none; } /* minor-letter Scott numbers (948a) keep their lowercase letter */
 
 /* Stamp */
 .stamp { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 30px; padding-top: 28px; }
@@ -719,7 +720,7 @@ const US_STAMPS = [
 {"n": "948b", "year": "1947", "denom": "10¢", "color": "Brown orange", "series": "1947 CIPEX Souvenir Sheet", "perf": "Imperforate", "title": "1947 10¢ Washington Single", "design": "The 10¢ Washington cut from the CIPEX souvenir sheet.", "printer": "Bureau of Engraving and Printing", "history": ["Issued May 19, 1947, at New York, New York.", "For the Centenary International Philatelic Exhibition (CIPEX) in New York, May 17–25, 1947, the Post Office issued an imperforate souvenir sheet reproducing the 1847 5¢ Franklin and 10¢ Washington in new colors. Singles cut from the sheet are Scott 948a and 948b and were valid for postage."], "cond": "Used", "type": "Commemorative"},
 {"n": "949", "year": "1947", "denom": "3¢", "color": "Brown magenta", "series": "1947 Doctors Issue", "perf": "11 × 10½", "title": "1947 3¢ Doctors", "design": "\"The Doctor,\" after the painting by Sir Luke Fildes.", "printer": "Bureau of Engraving and Printing", "history": ["Issued June 9, 1947, at Atlantic City, New Jersey.", "Issued for the centennial of the American Medical Association (founded 1847), the stamp reproduces Sir Luke Fildes's painting \"The Doctor,\" a physician watching over a sick child."], "cond": "Unused", "type": "Commemorative"},
 {"n": "950", "year": "1947", "denom": "3¢", "color": "Dark violet", "series": "1947 Utah Issue", "perf": "11 × 10½", "title": "1947 3¢ Utah Centennial", "design": "A covered wagon and pioneers overlooking the Salt Lake Valley, with \"This Is the Place.\"", "printer": "Bureau of Engraving and Printing", "history": ["Issued July 24, 1947, at Salt Lake City, Utah.", "On July 24, 1847, Brigham Young led the first Mormon pioneers into the Salt Lake Valley, declaring \"This is the place.\" The stamp marked the centennial with a covered wagon and pioneers looking over the valley."], "cond": "Unused", "type": "Commemorative"},
-{"n": "951", "year": "1947", "denom": "3¢", "color": "Blue green", "series": "1947 Frigate Constitution Issue", "perf": "11 × 10½", "title": "1947 3¢ Frigate Constitution", "design": "The frigate Constitution under sail, 1797–1947.", "printer": "Bureau of Engraving and Printing", "history": ["Issued October 21, 1947, at Boston, Massachusetts.", "The frigate USS Constitution, launched at Boston in 1797, earned the name Old Ironsides in the War of 1812. Saved from the scrapyard in 1830 by Oliver Wendell Holmes's poem, she is still in commission. The stamp marked the 150th anniversary of her launch."], "cond": "Unused", "type": "Commemorative"}
+{"n": "951", "year": "1947", "denom": "3¢", "color": "Blue green", "series": "1947 Frigate Constitution Issue", "perf": "11 × 10½", "title": "1947 3¢ Frigate Constitution", "design": "The frigate Constitution under sail, 1797–1947.", "printer": "Bureau of Engraving and Printing", "history": ["Issued October 21, 1947, at Boston, Massachusetts.", "The frigate USS Constitution, launched at Boston in 1797, earned the name Old Ironsides in the War of 1812. Saved from the scrapyard in 1830 by Oliver Wendell Holmes's poem, she is still in commission. The stamp marked the 150th anniversary of her launch."], "cond": "Used", "type": "Commemorative"}
 ];
 const COUNTRIES = [
   {
@@ -1183,7 +1184,7 @@ function stampPage(c, s) {
   return `
     <div class="head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#world">World</a><span>›</span><a href="#${c.code}">${esc(c.name)}</a><span>›</span><a href="#${c.code}/issue-${s.issue.key}">${esc(s.issue.name)}</a><span>›</span><span>Sc. ${s.n}</span></nav>
-      <div class="eyebrow">${esc(c.catalog)} ${s.n}</div>
+      <div class="eyebrow">${esc(c.catalog)} <span class="sn">${s.n}</span></div>
       <h1>${esc(label(s))}</h1>
     </div>
     <div class="stamp">
