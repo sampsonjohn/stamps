@@ -1149,9 +1149,18 @@ const COUNTRIES = [
       {"key": "1957-flag", "name": "1957 Flag Issue", "missing": [], "complete": true},
     ],
   },
+  ...([{"n": "628", "year": "1954", "denom": "20¢", "color": "bright red (typographed)", "series": "1954-59 Definitives", "perf": "13½", "title": "1954 20c San Martín", "design": "Typographed, confirmed under a loupe: ink squeeze at the outer edges.", "printer": "Casa de Moneda de la Nación", "type": "Definitive", "cond": "Used", "history": ["José de San Martín (1778–1850), who led the fight for the independence of Argentina, Chile and Peru.", "Argentina's 1954-59 definitive series put José de San Martín on the 20¢ and 40¢ values, beside designs showing the country's produce, industry and landscapes."], "noBack": true}, {"n": "O94", "year": "1955", "denom": "20¢", "color": "red (lithographed)", "series": "1955-61 Officials", "perf": "13½", "title": "1955 20c San Martín", "design": "One-line SERVICIO OFICIAL overprint. O94 or O95 unconfirmed until compared with Scott overprint types c and d.", "printer": "Casa de Moneda de la Nación", "type": "Official", "cond": "Used", "history": ["The No. 629 design overprinted SERVICIO OFICIAL in one line, for use on government mail.", "Argentina's 1954-59 definitive series put José de San Martín on the 20¢ and 40¢ values, beside designs showing the country's produce, industry and landscapes."], "noBack": true}, {"n": "O95", "year": "1955", "denom": "20¢", "color": "red (lithographed)", "series": "1955-61 Officials", "perf": "13½", "title": "1955 20c San Martín", "design": "Two-line SERVICIO OFICIAL overprint. O94 or O95 unconfirmed until compared with Scott overprint types c and d.", "printer": "Casa de Moneda de la Nación", "type": "Official", "cond": "Used", "history": ["The No. 629 design overprinted SERVICIO OFICIAL in two lines, for use on government mail.", "Argentina's 1954-59 definitive series put José de San Martín on the 20¢ and 40¢ values, beside designs showing the country's produce, industry and landscapes."], "noBack": true}].length ? [{
+    code: "ar", iso: "032", name: "Argentina", title: "Stamps of Argentina",
+    eyebrow: "Argentina · Definitives & officials",
+    blurb: "starting with the 1950s San Martín 20¢",
+    catalog: "Scott", source: "Scott numbers per the Scott catalogue; some identifications not yet confirmed.",
+    img: "img/ar/",
+    stamps: [{"n": "628", "year": "1954", "denom": "20¢", "color": "bright red (typographed)", "series": "1954-59 Definitives", "perf": "13½", "title": "1954 20c San Martín", "design": "Typographed, confirmed under a loupe: ink squeeze at the outer edges.", "printer": "Casa de Moneda de la Nación", "type": "Definitive", "cond": "Used", "history": ["José de San Martín (1778–1850), who led the fight for the independence of Argentina, Chile and Peru.", "Argentina's 1954-59 definitive series put José de San Martín on the 20¢ and 40¢ values, beside designs showing the country's produce, industry and landscapes."], "noBack": true}, {"n": "O94", "year": "1955", "denom": "20¢", "color": "red (lithographed)", "series": "1955-61 Officials", "perf": "13½", "title": "1955 20c San Martín", "design": "One-line SERVICIO OFICIAL overprint. O94 or O95 unconfirmed until compared with Scott overprint types c and d.", "printer": "Casa de Moneda de la Nación", "type": "Official", "cond": "Used", "history": ["The No. 629 design overprinted SERVICIO OFICIAL in one line, for use on government mail.", "Argentina's 1954-59 definitive series put José de San Martín on the 20¢ and 40¢ values, beside designs showing the country's produce, industry and landscapes."], "noBack": true}, {"n": "O95", "year": "1955", "denom": "20¢", "color": "red (lithographed)", "series": "1955-61 Officials", "perf": "13½", "title": "1955 20c San Martín", "design": "Two-line SERVICIO OFICIAL overprint. O94 or O95 unconfirmed until compared with Scott overprint types c and d.", "printer": "Casa de Moneda de la Nación", "type": "Official", "cond": "Used", "history": ["The No. 629 design overprinted SERVICIO OFICIAL in two lines, for use on government mail.", "Argentina's 1954-59 definitive series put José de San Martín on the 20¢ and 40¢ values, beside designs showing the country's produce, industry and landscapes."], "noBack": true}],
+    issues: [{"key": "1954", "name": "1954-59 Definitives", "missing": [], "complete": false}, {"key": "1955", "name": "1955-61 Officials", "missing": [], "complete": false}],
+  }] : []),
 ];
 
-const scottKey = n => [parseInt(n, 10), n.replace(/^\d+/, "")];
+const scottKey = n => [parseInt(n.replace(/^\D+/, ""), 10), n.replace(/^\D*\d+/, "")];
 const byScott = (a, b) => { const [x, xs] = scottKey(a.n), [y, ys] = scottKey(b.n); return x - y || xs.localeCompare(ys); };
 for (const c of COUNTRIES) {
   c.issues = c.issues.map(i => {
@@ -1361,7 +1370,8 @@ function wireFinder(c) {
     e.preventDefault();
     const q = input.value.trim().replace(/^(sc\.?|scott)\s*/i, "").toLowerCase();
     if (!q) return;
-    if (q in c.byNo) { location.hash = `#${c.code}/sc-${q}`; return; }
+    const hit = Object.keys(c.byNo).find(k => k.toLowerCase() === q);
+    if (hit) { location.hash = `#${c.code}/sc-${hit}`; return; }
     const major = q.replace(/[a-z]+$/, "");
     const home = c.issues.find(i => i.missing.some(m => m.toLowerCase() === q || m.toLowerCase() === major));
     if (home) {
@@ -1449,7 +1459,7 @@ function stampPage(c, s) {
     <div class="stamp">
       <div class="photos">
         <figure><img src="${src(c, s, "f")}" alt="Front of Scott ${s.n}"><figcaption>Front</figcaption></figure>
-        <figure><img src="${src(c, s, "b")}" alt="Back of Scott ${s.n}"><figcaption>Back</figcaption></figure>
+        ${s.noBack ? "" : `<figure><img src="${src(c, s, "b")}" alt="Back of Scott ${s.n}"><figcaption>Back</figcaption></figure>`}
       </div>
       <div class="info">
         <dl>${facts.filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${md(v)}</dd>`).join("")}</dl>
